@@ -29,6 +29,7 @@ requirements:
     - tomli
   run:
     - python
+    - pandas
     - openmm >7
   run_constrained:
     #  https://github.com/ParmEd/ParmEd/issues/1406
