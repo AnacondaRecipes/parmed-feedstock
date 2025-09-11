@@ -25,6 +25,7 @@ requirements:
     - pip
     - setuptools
     - python
+    - tomli
   run:
     - python
   run_constrained:
