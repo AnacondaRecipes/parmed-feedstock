@@ -31,7 +31,6 @@ requirements:
     - python
     - pandas
     - openmm >7
-  run_constrained:
     #  https://github.com/ParmEd/ParmEd/issues/1406
     - numpy <2.3
 
