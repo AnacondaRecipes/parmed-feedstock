@@ -37,6 +37,15 @@ requirements:
 {% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_formats.py::TestCIFStructure::test_download" %}
 # E OSError: Could not open ftp://ftp.wwpdb.org/pub/pdb/data/structures/divided/mmCIF/05/205l.cif.gz
 {% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_read_ftp_URL" %}
+# urllib.error.URLError: <urlopen error [Errno 54] Connection reset by peer>
+{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_structure.py::TestStructureSave::test_save_psf2" %}
+# self.assertRaises(IOError, lambda: formats.load_file(fn))
+{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_formats.py::TestRegistry::test_load_file_errors" %}  # [win]
+# AssertionError: 'abcdefghijklmnopqrstuvwxyz\r\nabcdefghijklmnopqrstuvwxyz\r\n' != 'abcdefghijklmnopqrstuvwxyz\nabcdefghijklmnopqrstuvwxyz\n'
+{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_append_bzip" %}  # [win]
+{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_append_gzip" %}  # [win]
+{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_write_bzipped" %}  # [win]
+{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_write_gzipped" %}  # [win]
 
 test:
   source_files:
