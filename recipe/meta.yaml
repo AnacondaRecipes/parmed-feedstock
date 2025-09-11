@@ -15,6 +15,7 @@ build:
     - parmed = parmed.scripts:clapp
   script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   skip: true  # [win and vc<14]
+  skip: true  # [py<38]
 
 requirements:
   build:
