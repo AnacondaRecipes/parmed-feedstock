@@ -30,7 +30,6 @@ requirements:
   run:
     - python
     - pandas
-    - openmm >7
     #  https://github.com/ParmEd/ParmEd/issues/1406
     - numpy <2.3
 
