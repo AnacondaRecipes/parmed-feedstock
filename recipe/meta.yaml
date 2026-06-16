@@ -1,13 +1,28 @@
 {% set name = "ParmEd" %}
-{% set version = "4.3.0" %}
+{% set version = "4.3.1" %}
+{% set tests_to_deselect = "--deselect=test/test_parmed_formats.py::TestPDBStructure::test_downloa" %}
+{% set tests_to_deselect = 'tests_to_deselect + " --deselect=test/test_parmed_formats.py::TestPDBStructure::test_download_save"' %}
+{% set tests_to_deselect = 'tests_to_deselect + " --deselect=test/test_parmed_formats.py::TestCIFStructure::test_download"' %}
+{% set tests_to_deselect = 'tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_read_ftp_URL"' %}
+{% set tests_to_deselect = 'tests_to_deselect + " --deselect=test/test_parmed_structure.py::TestStructureSave::test_save_psf2"' %}
+{% set tests_to_deselect = 'tests_to_deselect + " --deselect=test/test_parmed_formats.py::TestRegistry::test_load_file_errors"' %}  # [win]
+{% set tests_to_deselect = 'tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_append_bzip"' %}  # [win]
+{% set tests_to_deselect = 'tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_append_gzip"' %}  # [win]
+{% set tests_to_deselect = 'tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_write_bzipped"' %}  # [win]
+{% set tests_to_deselect = 'tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_write_gzipped"' %}  # [win]
 
+# E socket.gaierror: [Errno 8] nodename nor servname provided, or not known
+# E OSError: Could not open ftp://ftp.wwpdb.org/pub/pdb/data/structures/divided/mmCIF/05/205l.cif.gz
+# urllib.error.URLError: <urlopen error [Errno 54] Connection reset by peer>
+# self.assertRaises(IOError, lambda: formats.load_file(fn))
+# AssertionError: 'abcdefghijklmnopqrstuvwxyz\r\nabcdefghijklmnopqrstuvwxyz\r\n' != 'abcdefghijklmnopqrstuvwxyz\nabcdefghijklmnopqrstuvwxyz\n'
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
   url: https://github.com/{{ name }}/{{ name }}/archive/{{ version }}.tar.gz
-  sha256: 56e7c0a018d086ff6253265be6755e7965e7ac3bef358073787ca89df08e2015
+  sha256: 00992defbe59e0268fbc3587db384dbb63de06c04adce60fbfee9fdd316f5cc4
 
 build:
   number: 0
@@ -32,22 +47,6 @@ requirements:
     - pandas
     #  https://github.com/ParmEd/ParmEd/issues/1406
     - numpy <2.3
-
-# E socket.gaierror: [Errno 8] nodename nor servname provided, or not known
-{% set tests_to_deselect = "--deselect=test/test_parmed_formats.py::TestPDBStructure::test_downloa" %}
-{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_formats.py::TestPDBStructure::test_download_save" %}
-{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_formats.py::TestCIFStructure::test_download" %}
-# E OSError: Could not open ftp://ftp.wwpdb.org/pub/pdb/data/structures/divided/mmCIF/05/205l.cif.gz
-{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_read_ftp_URL" %}
-# urllib.error.URLError: <urlopen error [Errno 54] Connection reset by peer>
-{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_structure.py::TestStructureSave::test_save_psf2" %}
-# self.assertRaises(IOError, lambda: formats.load_file(fn))
-{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_formats.py::TestRegistry::test_load_file_errors" %}  # [win]
-# AssertionError: 'abcdefghijklmnopqrstuvwxyz\r\nabcdefghijklmnopqrstuvwxyz\r\n' != 'abcdefghijklmnopqrstuvwxyz\nabcdefghijklmnopqrstuvwxyz\n'
-{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_append_bzip" %}  # [win]
-{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_append_gzip" %}  # [win]
-{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_write_bzipped" %}  # [win]
-{% set tests_to_deselect = tests_to_deselect + " --deselect=test/test_parmed_genopen.py::TestGenopen::test_write_gzipped" %}  # [win]
 
 test:
   source_files:
@@ -90,11 +89,20 @@ about:
   doc_url: https://parmed.github.io/ParmEd/html/index.html
   dev_url: https://github.com/ParmEd/ParmEd
   description: |
-    ParmEd is a package designed to facilitate creating and easily 
-    manipulating molecular systems that are fully described by a 
-    common classical force field. Supported force fields include 
-    Amber, CHARMM, AMOEBA, and several others that share a similar 
+    ParmEd is a package designed to facilitate creating and easily
+    manipulating molecular systems that are fully described by a
+    common classical force field. Supported force fields include
+    Amber, CHARMM, AMOEBA, and several others that share a similar
     functional form (e.g., GROMOS).
+
+
+
+
+
+
+
+
+
 
 extra:
   recipe-maintainers:
