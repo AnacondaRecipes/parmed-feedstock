@@ -17,7 +17,8 @@ build:
   entry_points:
     - parmed = parmed.scripts:clapp
   skip: true  # [win and vc<14]
-  skip: true  # [py<38]
+  # numpy <2.3 is not avaliable for py314 in the main channel
+  skip: true  # [py<38 or py>313]
 
 requirements:
   build:
