@@ -1,5 +1,5 @@
 {% set name = "ParmEd" %}
-{% set version = "4.3.0" %}
+{% set version = "4.3.1" %}
 
 package:
   name: {{ name|lower }}
@@ -7,13 +7,15 @@ package:
 
 source:
   url: https://github.com/{{ name }}/{{ name }}/archive/{{ version }}.tar.gz
-  sha256: 56e7c0a018d086ff6253265be6755e7965e7ac3bef358073787ca89df08e2015
+  sha256: 00992defbe59e0268fbc3587db384dbb63de06c04adce60fbfee9fdd316f5cc4
+  patches:  # [osx]
+    - patches/0001-osx-clang-path-fix.patch  # [osx]
 
 build:
   number: 0
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   entry_points:
     - parmed = parmed.scripts:clapp
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   skip: true  # [win and vc<14]
   skip: true  # [py<38]
 
@@ -24,14 +26,14 @@ requirements:
     - {{ compiler('cxx') }}
   host:
     - pip
-    - setuptools
     - python
-    - tomli
+    - setuptools
+    - versioneer ==0.29
   run:
     - python
     - pandas
-    #  https://github.com/ParmEd/ParmEd/issues/1406
-    - numpy <2.3
+    # https://github.com/ParmEd/ParmEd/issues/1406#issuecomment-3531929333
+    - numpy >=1.14,<2.3
 
 # E socket.gaierror: [Errno 8] nodename nor servname provided, or not known
 {% set tests_to_deselect = "--deselect=test/test_parmed_formats.py::TestPDBStructure::test_downloa" %}
@@ -71,21 +73,21 @@ test:
     - parmed.unit
     - parmed.utils
     - parmed.utils.fortranformat
-  requires:
-    - pip
-    - pytest
-    - rdkit
   commands:
     - pip check
     - python -c "from importlib.metadata import version; assert(version('{{ name }}')=='{{ version }}')"
     - pytest -v test {{ tests_to_deselect }}
     - parmed --help
+  requires:
+    - pip
+    - pytest
+    - rdkit
 
 about:
   home: https://parmed.github.io/ParmEd/html/index.html
   license: LGPL-2.1-or-later
   license_family: LGPL
-  license_file: LICENSE
+  license_file: GNU_LGPL_v2
   summary: Amber parameter file editor
   doc_url: https://parmed.github.io/ParmEd/html/index.html
   dev_url: https://github.com/ParmEd/ParmEd
